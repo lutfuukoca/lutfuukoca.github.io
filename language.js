@@ -59,7 +59,7 @@
             const original = node.nodeValue;
             const trimmed = original.trim();
             if (!trimmed) return;
-            const translated = translations[trimmed];
+            const translated = english ? translations[trimmed] : Object.keys(translations).find(key => translations[key] === trimmed);
             if (translated) {
                 const leading = original.match(/^\s*/)[0];
                 const trailing = original.match(/\s*$/)[0];
@@ -68,11 +68,11 @@
         });
         document.querySelectorAll("[placeholder]").forEach(el => {
             const value = el.getAttribute("placeholder");
-            if (translations[value]) el.setAttribute("placeholder", english ? translations[value] : value);
+            const translated = english ? translations[value] : Object.keys(translations).find(key => translations[key] === value);\n            if (translated) el.setAttribute("placeholder", english ? translated : translated);
         });
         document.querySelectorAll("[aria-label]").forEach(el => {
             const value = el.getAttribute("aria-label");
-            if (translations[value]) el.setAttribute("aria-label", english ? translations[value] : value);
+            const translated = english ? translations[value] : Object.keys(translations).find(key => translations[key] === value);\n            if (translated) el.setAttribute("aria-label", english ? translated : translated);
         });
         const title = document.querySelector("h1");
         if (title && translations[title.textContent.trim()]) {
