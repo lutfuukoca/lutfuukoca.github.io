@@ -343,3 +343,44 @@ footer {
         font-size: 1.2rem;
     }
 }
+/* Tema düğmesi ve açık renk paleti */
+:root { color-scheme: dark; }
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f2f8f3;
+    --accent: #17643e;
+    --accent-button: #17643e;
+    --accent-button-hover: #237c50;
+    --on-accent: #ffffff;
+    --text: #102b20;
+    --text-soft: #254b38;
+    --text-muted: #3d604c;
+    --border: #c2d9c9;
+}
+.navbar { gap: 16px; flex-wrap: wrap; }
+.nav-links { flex-wrap: wrap; }
+.theme-toggle {
+    cursor: pointer; border: 1px solid var(--border); border-radius: 50%;
+    background: var(--bg); color: var(--text);
+    width: 42px; height: 42px; font-size: 20px;
+    display: inline-grid; place-items: center;
+}
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+body { transition: background-color .2s, color .2s; }
+:root[data-theme="light"] #blogSearch,
+:root[data-theme="light"] .category-filter,
+:root[data-theme="light"] .blog-card {
+    background: #e2efe5; color: var(--text); border-color: var(--border);
+}
+:root[data-theme="light"] .category-filter.active,
+:root[data-theme="light"] .category-filter:hover {
+    background: var(--accent-button); color: var(--on-accent);
+}
+:root[data-theme="light"] #blogSearch::placeholder,
+:root[data-theme="light"] .blog-meta,
+:root[data-theme="light"] .blog-excerpt,
+:root[data-theme="light"] #noResults { color: var(--text-muted); }
+:root[data-theme="light"] .blog-card h2 a,
+:root[data-theme="light"] .blog-category,
+:root[data-theme="light"] .read-more { color: var(--accent); }
+[hidden] { display: none !important; }
