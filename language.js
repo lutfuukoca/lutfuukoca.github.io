@@ -68,11 +68,13 @@
         });
         document.querySelectorAll("[placeholder]").forEach(el => {
             const value = el.getAttribute("placeholder");
-            const translated = english ? translations[value] : Object.keys(translations).find(key => translations[key] === value);\n            if (translated) el.setAttribute("placeholder", english ? translated : translated);
+            const translated = english ? translations[value] : Object.keys(translations).find(key => translations[key] === value);
+            if (translated) el.setAttribute("placeholder", english ? translated : translated);
         });
         document.querySelectorAll("[aria-label]").forEach(el => {
             const value = el.getAttribute("aria-label");
-            const translated = english ? translations[value] : Object.keys(translations).find(key => translations[key] === value);\n            if (translated) el.setAttribute("aria-label", english ? translated : translated);
+            const translated = english ? translations[value] : Object.keys(translations).find(key => translations[key] === value);
+            if (translated) el.setAttribute("aria-label", english ? translated : translated);
         });
         const title = document.querySelector("h1");
         if (title && translations[title.textContent.trim()]) {
